@@ -6,19 +6,19 @@ JavaScript の乱数生成機能( Math.random )には3つの欠陥がありま�
 
 1. ランダムシードを設定できません
 2. 乱数に再現性がありません
-3. 乱数生成器が一つしかなく、複数の乱数ツリーを作成し、同時に扱う事ができません。
+3. 乱数生成器が一つしかなく、複数の乱数ツリーを作成し、同時に扱う事ができません
 
 乱数を使ったゲームをテストするには、Math.random のこれらの欠陥を克服した乱数生成器が必要となります。
   
 ## Random#value による問題の解決
 
-Random#value を使うことで、Math.random の抱える問題を解決することができます。
+[Random#value](#randomprototypevalue) を使うことで、Math.random の抱える問題を解決することができます。
 
 Random#value には、以下の特徴があります
 
 - 高品質で再現性のある乱数を素早く生成することができます
 - Random.value() は、Math.random と同様の使い方ができます(デフォルトの乱数生成器を使って乱数を生成します)
-- new Random(seed).value() で新しい乱数生成器を作成し、乱数を生成することができます
+- new [Random](#random)(seed).value() で新しい乱数生成器を作成し、乱数を生成することができます
 
 ## Index
 
@@ -37,38 +37,43 @@ Random#value には、以下の特徴があります
 
 ## Random
 new Random(randomSeed:Integer = 0, startIndex:Integer = 0) は、
-randomSeed の値(0〜35)で乱数生成器を初期化します。
+randomSeed の値で乱数生成器を初期化します。
 
-startIndex を指定された場合は乱数生成器の index を進めた状態にします。
+randomSeed に指定可能な値は、0 から 35 までの整数です。
+
+startIndex に 100 を指定すると、[Random#values](#randomprototypevalues)(100) を実行した状態にします。
 
 ```js
 function Random(randomSeed,   // @arg Integer = 0 - random seed. from 0 to 35
                 startIndex) { // @arg Integer = 0
 //{@dev
     Valid(Valid.type(randomSeed, "Integer|omit"), Random, "randomSeed");
+    if (randomSeed) {
+        Valid(randomSeed >= 0 && randomSeed <= 35, Random, "randomSeed");
+    }
     Valid(Valid.type(startIndex, "Integer|omit"), Random, "startIndex");
-    if (randomSeed && (randomSeed < 0 || randomSeed > 36)) { throw new Error("Random(randomSeed) invalid value"); }
-    if (startIndex && (startIndex < 0))                    { throw new Error("Random(startIndex) invalid value"); }
+    if (startIndex) {
+        Valid(startIndex >= 0, Random, "startIndex");
+    }
 //}@dev
 
     randomSeed = randomSeed || 0;
+    startIndex = startIndex || 0;
 
     var pattern = "123456789362436069521288629088675123" +
                   "123456789362436069521288629088675123";
 
-  //this._seed = { x: 123456789, y: 362436069, z: 521288629, w: 88675123 };
+    this._randomSeed = randomSeed;
     this._seed = {
         x: parseInt(pattern.slice(randomSeed +  0, randomSeed +  9), 10),
         y: parseInt(pattern.slice(randomSeed +  9, randomSeed + 18), 10),
         z: parseInt(pattern.slice(randomSeed + 18, randomSeed + 27), 10),
         w: parseInt(pattern.slice(randomSeed + 27, randomSeed + 36), 10)
     };
-    this._randomSeed = randomSeed;
+
     this._index = 0;
-    if (startIndex) {
-        for (var i = 0, iz = startIndex; i < iz; ++i) {
-            this.value();
-        }
+    for (var i = 0, iz = startIndex; i < iz; ++i) {
+        this.value();
     }
 }
 ```
@@ -137,10 +142,10 @@ function Random_values(length,    // @arg Integer = 0 - array length.
                                   // @ret NumberArray - [RandomNumber, ...]
 //{@dev
     Valid(Valid.type(length, "Integer|omit"), Random_values, "length");
-    Valid(Valid.type(decimal, "Boolean|omit"), Random_values, "decimal");
-    if (length && length < 0) {
-        throw new Error("Random_values(length) is invalid value");
+    if (length) {
+        Valid(length >= 0, Random_values, "length");
     }
+    Valid(Valid.type(decimal, "Boolean|omit"), Random_values, "decimal");
 //}@dev
 
     length  = length  || 0;
@@ -178,7 +183,9 @@ function Random_seed() { // @ret Integer - random seed.
 
 ## Random.prototype.index
 
-Random#index():Integer は、乱数を生成するたびに +1 される index の値を返します。
+Random#index():Integer は、index の値を返します。
+
+Random#value や Random#values で乱数を生成した数だけ index が進みます。
 
 seed と index を指定し、new [Random](#random)(seed, index) すると、
 同じ乱数を生成する乱数生成器の複製を作成できます。
