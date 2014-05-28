@@ -1,23 +1,22 @@
-Random.js は [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript で実装したものです。    
+Random.js は [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript で実装したものです。
 
-特徴は以下の2点です
+以下の特徴があります
 
-- 高品質なランダム値を素早く生成することができます
-- 乱数の生成を再現できます。ランダム性のある処理のテストが可能になりますあ
-
-[Random](#Random) クラスは2通りの使い方ができます。
-
-- 最初から存在するインスタンスを使って ランダム値を生成する [Random.value](#randomvalue), [Random.values](#randomvalues)
-- [new Random()](#random) で個別のシードを持ったRandomクラスのインスタンスを複数生成し、ランダム値を生成する
+- 高品質な乱数を素早く生成することができます
+- 乱数の生成を再現できます。ランダム性のある処理のテストが可能になります
+- 最初から存在する乱数生成器を使う方法と、
+  必要に応じて独自の乱数生成器を作成する2通りの使い方があります。
 
 # Index
 
-- 最初から存在するインスタンスを使ってランダム値を生成する
+- 最初から存在する乱数生成器を使う
+    - ランダムシードは指定不能
     - [Random.seed](#randomseed)();
     - [Random.index](#randomindex)();
     - [Random.value](#randomvalue)(decimal:Integer = 0):Number
     - [Random.values](#randomvalues)(length:Integer = 0, decimal:Integer = 0):NumberArray
-- 新しいインスタンスを生成してランダム値を生成する
+- 新しい乱数生成器を生成する
+    - ランダムシードを指定可能
     - new [Random](#random)(randomSeed:Integer = 0, startIndex:Integer = 0)
     - [Random#seed][](#randomprototypeseed)():Integer
     - [Random#index][](#randomprototypeindex)():Integer
@@ -26,10 +25,10 @@ Random.js は [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript 
 
 
 ## Random
-new Random(randomSeed:Integer = 0, startIndex:Integer = 0) は、randomSeed の値(0〜35)で乱数生成器を初期化します。
+new Random(randomSeed:Integer = 0, startIndex:Integer = 0) は、
+randomSeed の値(0〜35)で乱数生成器を初期化します。
 
-startIndex を指定すると [Random#values(startIndex)](#randomprototypevalues) を使い startIndex に指定された数だけ読み飛ばしを行います。
-
+startIndex を指定された場合は乱数生成器の index を進めた状態にします。
 
 ```js
 function Random(randomSeed,   // @arg Integer = 0 - random seed. from 0 to 35
@@ -80,9 +79,10 @@ random.values(5, true); // [2042394876, 79143924, 4035721375, 3799627523, 202324
 
 ## Random.prototype.value
 
-Random#value(decimal:Boolean = false):Number は、ランダム値を生成し返します。
+Random#value(decimal:Boolean = false):Number は、乱数を生成し返します。
 
-decimal に true を指定すると整数値(0x00000000 〜 0xffffffff)を返し、false を指定すると小数値(0.0 〜 1.0)を返します。
+decimal に true を指定すると整数値(0x00000000 〜 0xffffffff)を返し、
+false を指定すると小数値(0.0 〜 1.0)を返します。
 
 ```js
 function Random_value(decimal) { // @arg Boolean = false - false -> devimal values. [0x00000000, 0xffffffff, ...]
@@ -113,9 +113,11 @@ function Random_value(decimal) { // @arg Boolean = false - false -> devimal valu
 
 ## Random.prototype.values
 
-Random#values(length:Integer = 0, decimal:Boolean = false):NumberArray は、要素数が length のランダム値の配列を返します。
+Random#values(length:Integer = 0, decimal:Boolean = false):NumberArray は、
+要素数が length の乱数の配列を返します。
 
-decimal に true を指定すると整数値(0x00000000 〜 0xffffffff)を返し、false を指定すると小数値(0.0 〜 1.0)を返します。
+decimal に true を指定すると整数値(0x00000000 〜 0xffffffff)を返し、
+false を指定すると小数値(0.0 〜 1.0)を返します。
 
 ```js
 function Random_values(length,    // @arg Integer = 0 - array length.
@@ -153,7 +155,7 @@ random.value(true); // 1728310821
 
 ## Random.prototype.seed
 
-Random#seed():Integer は、ランダム値を生成するために使用した seed を返します。
+Random#seed():Integer は、乱数生成器を初期化するために使用した randomSeed を返します。
 
 
 ```js
@@ -165,8 +167,10 @@ function Random_seed() { // @ret Integer - random seed.
 
 ## Random.prototype.index
 
-Random#index():Integer は、ランダム値を生成するたびに +1 される index値を返します。
+Random#index():Integer は、乱数を生成するたびに +1 される index の値を返します。
 
+seed と index を指定し、new [Random](#random)(seed, index) すると、
+同じ乱数を生成する乱数生成器の複製を作成できます。
 
 ```js
 function Random_index() { // @ret Integer - value index.
@@ -192,6 +196,23 @@ var value2 = random2.value(); // 1001 value
 var index2 = random2.index(); // 1001
 var seed2  = random2.seed();
 ``
+
+## Random.seed
+
+Random.seed は、常に 0 を返します。
+
+## Random.index
+
+Random.index は最初から存在する乱数生成器の index の値を返します。
+
+## Random.value
+
+Random.value(decimal:Boolean = false):Number は最初から存在する乱数生成器を使って乱数を生成します。
+
+## Random.values
+
+Random.values(length:Integer = 0, decimal:Boolean = false):NumberArray は最初から存在する乱数生成器を使って乱数の配列を生成します。
+
 
 ## XORShift のオリジナルコード
 
