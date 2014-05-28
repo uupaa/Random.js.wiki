@@ -1,22 +1,33 @@
 Random.js は [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript で実装したものです。
 
-以下の特徴があります
+## Math.random の抱える3つの欠陥
 
-- 高品質な乱数を素早く生成することができます
-- 乱数の生成を再現できます。ランダム性のある処理のテストが可能になります
-- 最初から存在する乱数生成器を使う方法と、
-  必要に応じて独自の乱数生成器を作成する2通りの使い方があります。
+JavaScript の乱数生成機能( Math.random )には3つの欠陥があります。
 
-# Index
+1. ランダムシードを設定できません
+2. 乱数に再現性がありません
+3. 乱数生成器が一つしかなく、複数の乱数ツリーを作成し、同時に扱う事ができません。
 
-- 最初から存在する乱数生成器を使う
-    - ランダムシードは指定不能
+乱数を使ったゲームをテストするには、Math.random のこれらの欠陥を克服した乱数生成器が必要となります。
+  
+## Random#value による問題の解決
+
+Random#value を使うことで、Math.random の抱える問題を解決することができます。
+
+Random#value には、以下の特徴があります
+
+- 高品質で再現性のある乱数を素早く生成することができます
+- Random.value() は、Math.random と同様の使い方ができます(デフォルトの乱数生成器を使って乱数を生成します)
+- new Random(seed).value() で新しい乱数生成器を作成し、乱数を生成することができます
+
+## Index
+
+- 最初から存在する乱数生成器を使い、乱数を生成する
     - [Random.seed](#randomseed)():Integer
     - [Random.index](#randomindex)():Integer
     - [Random.value](#randomvalue)(decimal:Boolean = 0):Number
     - [Random.values](#randomvalues)(length:Integer = 0, decimal:Integer = 0):NumberArray
-- 新しい乱数生成器を生成する
-    - ランダムシードを指定可能
+- 新しい乱数生成器を生成し、乱数を生成する
     - new [Random](#random)(randomSeed:Integer = 0, startIndex:Integer = 0)
     - [Random#seed](#randomprototypeseed)():Integer
     - [Random#index](#randomprototypeindex)():Integer
