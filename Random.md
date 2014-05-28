@@ -19,10 +19,10 @@ Random.js は [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript 
     - [Random.values](#randomvalues)(length:Integer = 0, decimal:Integer = 0):NumberArray
 - 新しいインスタンスを生成してランダム値を生成する
     - new [Random](#random)(randomSeed:Integer = 0, startIndex:Integer = 0)
-    - [Random#seed](#randomprototypeseed)():Integer
-    - [Random#index](#randomprototypeindex)():Integer
-    - [Random#value](#randomprototypevalue)(decimal:Boolean = false):Number
-    - [Random#values](#randomprototypevalues)(length:Integer = 0, decimal:Boolean = false):NumberArray
+    - [Random#seed][](#randomprototypeseed)():Integer
+    - [Random#index][](#randomprototypeindex)():Integer
+    - [Random#value][](#randomprototypevalue)(decimal:Boolean = false):Number
+    - [Random#values][](#randomprototypevalues)(length:Integer = 0, decimal:Boolean = false):NumberArray
 
 
 ## Random
@@ -211,4 +211,3 @@ uint32_t xor128(void) {
   return w = (w ^ (w >> 19)) ^ (t ^ (t >> 8));
 }
 ```
-
