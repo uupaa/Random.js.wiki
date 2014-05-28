@@ -20,7 +20,7 @@ Random#value には、以下の特徴があります
 - Random.value() は、Math.random と同様の使い方ができます(デフォルトの乱数生成器を使って乱数を生成します)
 - new [Random](#random)(seed).value() で新しい乱数生成器を作成し、乱数を生成することができます
 
-## Index
+## Random API
 
 - 最初から存在する乱数生成器を使い、乱数を生成する
     - [Random.seed](#randomseed)():Integer
