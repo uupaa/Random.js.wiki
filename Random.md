@@ -11,9 +11,9 @@ Random.js は [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript 
 
 - 最初から存在する乱数生成器を使う
     - ランダムシードは指定不能
-    - [Random.seed](#randomseed)();
-    - [Random.index](#randomindex)();
-    - [Random.value](#randomvalue)(decimal:Integer = 0):Number
+    - [Random.seed](#randomseed)():Integer
+    - [Random.index](#randomindex)():Integer
+    - [Random.value](#randomvalue)(decimal:Boolean = 0):Number
     - [Random.values](#randomvalues)(length:Integer = 0, decimal:Integer = 0):NumberArray
 - 新しい乱数生成器を生成する
     - ランダムシードを指定可能
