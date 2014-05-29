@@ -74,11 +74,12 @@ console.log( copiedRandomFactory.value() ); // -> 0.4567410342860967
 
 ## Random
 new Random(randomSeed:Integer = 0, startIndex:Integer = 0) は、
-randomSeed の値で乱数生成器を初期化します。
+randomSeed の値で新しい乱数生成器を作成します。
 
-randomSeed に指定可能な値は、0 から 35 までの整数です。
+randomSeed はランダムシードの指定です。指定可能な値は、0 から 35 までの整数です。
 
-startIndex に 100 を指定すると、[Random#values](#randomprototypevalues)(100) を実行した状態にします。
+startIndex はindexの初期値の指定です。指定可能な値は 0 以上の値です。  
+100 を指定すると、乱数を100個生成した後の状態になります。
 
 ```js
 function Random(randomSeed,   // @arg Integer = 0 - random seed. from 0 to 35
