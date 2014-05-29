@@ -57,14 +57,14 @@ console.log( baseRandomFactory.value()   ); // -> 0.4567410342860967
 console.log( copiedRandomFactory.value() ); // -> 0.4567410342860967
 ```
 
-## Random API
+## API
 
-- 最初から存在する乱数生成器を使い、乱数を生成する
+- 共用の乱数生成器を使い乱数を生成する静的関数群です
     - [Random.seed](#randomseed)():Integer
     - [Random.index](#randomindex)():Integer
     - [Random.value](#randomvalue)(decimal:Boolean = 0):Number
     - [Random.values](#randomvalues)(length:Integer = 0, decimal:Integer = 0):NumberArray
-- 新しい乱数生成器を生成し、乱数を生成する
+- 新しい乱数生成器を生成し乱数を生成するメソッド群です
     - new [Random](#random)(randomSeed:Integer = 0, startIndex:Integer = 0)
     - [Random#seed](#randomprototypeseed)():Integer
     - [Random#index](#randomprototypeindex)():Integer
