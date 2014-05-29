@@ -278,7 +278,7 @@ Random.values(100); // -> [0.5535012050531805, ...]
 
 スタティック関数 Random.index():Integer は、共用の乱数生成器の、現在までの乱数生成回数(index)を返します。
 
-## XORShift のオリジナルコード
+## C言語版の XORShift と、乱数値の互換性があります
 
 以下は、XORShift のC言語版の実装です。  
 C言語版の Xorshift と [Random.value()](#randomvalue), [Random#value()](#randomprototypevalue) は同じ値を生成します。
