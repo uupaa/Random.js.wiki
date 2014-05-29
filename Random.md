@@ -6,7 +6,7 @@ JavaScript の乱数生成機能( Math.random )は3つの課題を抱えてい�
 
 1. 種(ランダムシード)を設定できません
 2. 乱数に再現性がなく、再現テストができません
-3. 乱数生成器が一つしかなく、複数の乱数生成器を同時に扱う事ができません
+3. 乱数生成器(RandomGenerator)が一つしかなく、複数の乱数生成器を同時に扱う事ができません
 
 乱数を使ったゲームをテストするには、Math.random のこれらの課題を克服した乱数生成器が必要になります。
   
@@ -49,9 +49,9 @@ function copy(random) { // @arg Random - source
     return new Random(random.seed(), random.index());
 }
 
-var baseRandomFactory = new Random(2);
-var spawn = baseRandomFactory.values(100); // 100個まとめて作成する(random index が100になる)
-var copiedRandomFactory = copy(baseRandomFactory);
+var baseRandomGenerator = new Random(2);
+var spawn = baseRandomGenerator.values(100); // 100個まとめて作成する(random index が100になる)
+var copiedRandomGenerator = copy(baseRandomGenerator);
 
 console.log( baseRandomFactory.value()   ); // -> 0.4567410342860967
 console.log( copiedRandomFactory.value() ); // -> 0.4567410342860967
