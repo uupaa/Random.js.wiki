@@ -254,8 +254,8 @@ var seed2  = random2.seed();
 
 スタティック関数 Random.value(decimal:Boolean = false):Number は、共用の乱数生成器を使って乱数を生成します。
 
-Random.value() は共用の乱数生成器を使って乱数を生成します。  
-[new Random().value()](#randomprototypevalue) は専用の乱数生成器を使って乱数を生成します。よく似ていますが、間違えないようにしてください。 
+スタティック関数版の Random.value() は共用の乱数生成器を使って乱数を生成します。  
+メソッド版の [new Random().value()](#randomprototypevalue) とは使用する乱数生成器が異なります。間違えないようにしてください。 
 
 ```js
 Random.value(); // -> 0.1202317695133388
