@@ -223,7 +223,7 @@ function Random_seed() { // @ret Integer - random seed.
 
 Random#index():Integer は、現在までの乱数生成回数(index)の値を返します。
 
-seed と index を指定し、new [Random](#random)(seed, index) すると、
+seed と index を指定し、new [Random](#random)(seed, index) とすると、
 同じ乱数を生成する乱数生成器を複製できます。
 
 ```js
@@ -231,7 +231,6 @@ function Random_index() { // @ret Integer - value index.
     return this._index;
 }
 ```
-
 
 ```js
 var seed = 2;
