@@ -17,8 +17,45 @@ JavaScript の乱数生成機能( Math.random )は3つの課題を抱えてい�
 Random#value には、以下の特徴があります
 
 - 高品質で再現性のある乱数を素早く生成することができます
-- Random.value() は、Math.random と同様の使い方ができます(デフォルトの乱数生成器を使って乱数を生成します)
-- new [Random](#random)(seed).value() で新しい乱数生成器を作成し、乱数を生成することができます
+- 乱数生成器は初期状態で1つ存在し、共用の乱数生成器として利用できます
+- new [Random](#random) で、専用の新しい乱数生成器を作成できます
+
+このように使います
+
+```js
+// デフォルトの乱数生成器を使って乱数を1つ生成する
+
+Math.random();  // 0.11477049789391458  (0.0 〜 1.0 の値を生成します)
+Random.value(); // 0.1202317695133388   (0.0 〜 1.0 の値を生成します)
+```
+
+```js
+// 新しい乱数生成器を作り、乱数を100個まとめて生成する
+var seed = 12;
+var random = new Random(seed);
+var spawn = random.values(100); // [0.9261128846555948, ...]
+```
+
+```js
+// Uint32(0 ~ 0xffffffff) の乱数を作成する
+var rand = Random.value(true); // 3701687786 
+```
+
+```js
+// 乱数生成器をコピーし、同じ乱数を取得する
+function copy(random) { // @arg Random - source
+                        // @ret Random
+                        // @desc 同じ seed と index を持つ乱数生成器を作成する
+    return new Random(random.seed(), random.index());
+}
+
+var baseRandomFactory = new Random(2);
+var spawn = baseRandomFactory.values(100); // 100個まとめて作成する(random index が100になる)
+var copiedRandomFactory = copy(baseRandomFactory);
+
+console.log( baseRandomFactory.value()   ); // -> 0.4567410342860967
+console.log( copiedRandomFactory.value() ); // -> 0.4567410342860967
+```
 
 ## Random API
 
@@ -183,12 +220,10 @@ function Random_seed() { // @ret Integer - random seed.
 
 ## Random.prototype.index
 
-Random#index():Integer は、index の値を返します。
-
-Random#value や Random#values で乱数を生成した数だけ index が進みます。
+Random#index():Integer は、現在までの乱数生成回数(index)の値を返します。
 
 seed と index を指定し、new [Random](#random)(seed, index) すると、
-同じ乱数を生成する乱数生成器の複製を作成できます。
+同じ乱数を生成する乱数生成器を複製できます。
 
 ```js
 function Random_index() { // @ret Integer - value index.
@@ -215,27 +250,37 @@ var index2 = random2.index(); // 1001
 var seed2  = random2.seed();
 ```
 
-## Random.seed
-
-Random.seed は、常に 0 を返します。
-
-## Random.index
-
-Random.index は最初から存在する乱数生成器の index の値を返します。
-
 ## Random.value
 
-Random.value(decimal:Boolean = false):Number は最初から存在する乱数生成器を使って乱数を生成します。
+スタティック関数 Random.value(decimal:Boolean = false):Number は、共用の乱数生成器を使って乱数を生成します。
+
+Random.value() は共用の乱数生成器を使って乱数を生成します。  
+[new Random().value()](#randomprototypevalue) は専用の乱数生成器を使って乱数を生成します。よく似ていますが、間違えないようにしてください。 
+
+```js
+Random.value(); // -> 0.1202317695133388
+```
 
 ## Random.values
 
-Random.values(length:Integer = 0, decimal:Boolean = false):NumberArray は最初から存在する乱数生成器を使って乱数の配列を生成します。
+スタティック関数 Random.values(length:Integer = 0, decimal:Boolean = false):NumberArray は共用の乱数生成器を使って乱数の配列を生成します。
 
+```js
+Random.values(100); // -> [0.5535012050531805, ...]
+```
+
+## Random.seed
+
+スタティック関数 Random.seed():Integer は、共用の乱数生成器の randomSeed を返します。この関数は常に 0 を返します。
+
+## Random.index
+
+スタティック関数 Random.index():Integer は、共用の乱数生成器の、現在までの乱数生成回数(index)を返します。
 
 ## XORShift のオリジナルコード
 
 以下は、XORShift のC言語版の実装です。  
-C言語版の Xorshift と Random#value() は同じ値を返します。
+C言語版の Xorshift と [Random.value()](#randomvalue), [Random#value()](#randomprototypevalue) は同じ値を生成します。
 
 ```c
 uint32_t xor128(void) { 
