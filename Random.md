@@ -1,18 +1,18 @@
 Random.js は [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript で実装したものです。
 
-## Math.random が抱える3つの欠陥
+## Math.random が抱える3つの課題
 
-JavaScript の乱数生成機能( Math.random )は3つの欠陥を抱えています。
+JavaScript の乱数生成機能( Math.random )は3つの課題を抱えています。
 
 1. 種(ランダムシード)を設定できません
 2. 乱数に再現性がなく、再現テストができません
 3. 乱数生成器が一つしかなく、複数の乱数生成器を同時に扱う事ができません
 
-乱数を使ったゲームをテストするには、Math.random のこれらの欠陥を克服した乱数生成器が必要となります。
+乱数を使ったゲームをテストするには、Math.random のこれらの課題を克服した乱数生成器が必要となります。
   
-## Random#value による問題の解決
+## Random#value による課題の解決
 
-[Random#value](#randomprototypevalue) を使うことで、Math.random の抱える問題を解決することができます。
+[Random#value](#randomprototypevalue) を使うと、これらの課題を解決することができます。
 
 Random#value には、以下の特徴があります
 
