@@ -284,7 +284,7 @@ Random.values(100); // -> [0.5535012050531805, ...]
 C言語版の Xorshift と [Random.value()](#randomvalue), [Random#value()](#randomprototypevalue) は同じ値を生成します。
 
 ```c
-uint32_t xor128(void) { 
+uint32_t xorshift(void) { 
   static uint32_t x = 123456789;
   static uint32_t y = 362436069;
   static uint32_t z = 521288629;
