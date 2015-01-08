@@ -46,3 +46,21 @@ var result2 = rand2.next(); // 101個目の値を取得する
 console.log( rand1.next() === rand2.next() ); // -> true
 ```
 
+## Random.js は C言語版の XORShift と互換性があります
+
+以下は、XORShift のC言語版の実装です。  
+[Random#next()](./Random#randomprototypenext) と C言語版の Xorshift は同じ値を生成します。
+
+```c
+uint32_t xorshift(void) { 
+  static uint32_t x = 123456789;
+  static uint32_t y = 362436069;
+  static uint32_t z = 521288629;
+  static uint32_t w = 88675123; 
+  uint32_t t;
+
+  t = x ^ (x << 11);
+  x = y; y = z; z = w;
+  return w = (w ^ (w >> 19)) ^ (t ^ (t >> 8));
+}
+```
