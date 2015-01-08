@@ -1,8 +1,8 @@
 
 ## API
 
-- new Random(seed:Integer = 0, startIndex:UINT32 = 0)
-- Random#next(floatValue:Boolean = false):UINT32|Number
+- [new Random](#random)(seed:Integer = 0, startIndex:UINT32 = 0)
+- [Random#next](#randomprototypenext)(floatValue:Boolean = false):UINT32|Number
 
 
 ## Random
@@ -42,3 +42,4 @@ Random#next(floatValue:Boolean = false):UINT32|Number は、乱数を生成し�
 
 floatValue に true を指定すると小数値(0.00000 〜 1.00000)を返します。
 false を指定すると UINT32 の整数値(0x00000000 〜 0xffffffff)を返します
+
