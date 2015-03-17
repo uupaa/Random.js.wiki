@@ -1,13 +1,13 @@
 
 ## API
 
-- [new Random](#random)(seed:Integer = 0, startIndex:UINT32 = 0)
-- [Random#next](#randomprototypenext)(floatValue:Boolean = false):UINT32|Number
+- [new Random](#random)(...)
+- [Random#next](#randomprototypenext)(...)
 
 
 ## Random
-new Random(seed:Integer = 0, startIndex:UINT32 = 0) は、
-seed の値で新しい乱数生成器を作成します。seed の値は内部的に 0 〜 35 の値に丸められます。
+new Random(seeds:UINT32Array = [123456789, 362436069, 521288629, 88675123], startIndex:UINT32 = 0) は、
+seeds の値で新しい乱数生成器を作成します。
 
 startIndex は読み飛ばす乱数の数を指定します。
 100 を指定すると、乱数を100個生成した後の状態になり、Random#next() を実行すると 101個目の値が取れてきます。
@@ -20,14 +20,14 @@ rand.next(); // -> 2500872618
 rand.next(); // -> 3633119408
 rand.next(); // ->  516391518
 
-var rand = new Random(1);
+var rand = new Random([ 234567893, 624360695, 212886290, 886751231 ]);
 rand.next(); // -> 3761443873
 rand.next(); // -> 1919982996
 rand.next(); // -> 4250388539
 rand.next(); // ->  479442217
 rand.next(); // -> 1685665926
 
-var rand = new Random(0, 1000);
+var rand = new Random([], 1000);
 rand.next(); // -> 2042394876
 rand.next(); // ->   79143924
 rand.next(); // -> 4035721375
