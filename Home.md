@@ -24,22 +24,22 @@ rand.next(true); // 0.8618663498200476
 ```
 
 ```js
-// 新しい乱数生成器を seed = 12 で作成する
-var rand = new Random(12);
-rand.next(true); // 0.9261128846555948
+// 新しい乱数生成器を seeds を指定して作成する
+var rand = new Random([123456789, 362436069, 521288629, 88675123]);
+rand.next(true); // 0.8618663498200476
 ```
 
 ```js
 // 同じ乱数が生成される過程を再現する
 var seed = Date.now();
 
-var rand1 = new Random(seed);
+var rand1 = new Random([seed]);
 for (var i = 0; i < 100; ++i) { // 100回ランダム値を作成する
     rand1.next();
 }
 var result1 = rand1.next(); // 101個目の値を取得する
 
-var rand2 = new Random(seed, 100); // 100個読み飛ばす
+var rand2 = new Random([seed], 100); // 100個読み飛ばす
 var result2 = rand2.next(); // 101個目の値を取得する
 
 console.log( rand1.next() === rand2.next() ); // -> true
