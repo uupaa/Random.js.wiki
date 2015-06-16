@@ -6,11 +6,11 @@ Random オブジェクトは WebModule 名前空間に配置されています�
 
 
 
-- [new Random](#random)(...)
+- [new Random](#new-random)(...)
 - [Random#next](#randomprototypenext)(...)
 
 
-## Random
+## new Random
 new Random(seeds:UINT32Array = [123456789, 362436069, 521288629, 88675123], startIndex:UINT32 = 0) は、
 seeds の値で新しい乱数生成器を作成します。
 
