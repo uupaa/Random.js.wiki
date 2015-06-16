@@ -1,5 +1,10 @@
 
-## API
+# API
+
+Random オブジェクトは WebModule 名前空間に配置されています。  
+利用時は `window.WebModule.Random.xxx` と記述してください。
+
+
 
 - [new Random](#random)(...)
 - [Random#next](#randomprototypenext)(...)
