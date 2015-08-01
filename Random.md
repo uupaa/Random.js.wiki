@@ -1,10 +1,9 @@
+## Namespace
 
-# API
+Random オブジェクトは、WebModule 名前空間以下に配置(`GLOBAL.WebModule.Random`)されています。  
+[GLOBAL 名前空間](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom)に直接配置(`GLOBAL.Random`)するには、Random.js を読み込む前に [`WebModule.publish = true;`](https://github.com/uupaa/WebModule/wiki/WebModule.js) を実行してください。
 
-Random オブジェクトは WebModule 名前空間に配置されています。  
-利用時は `window.WebModule.Random.xxx` と記述してください。
-
-
+## API
 
 - [new Random](#new-random)(...)
 - [Random#next](#randomprototypenext)(...)
@@ -47,4 +46,3 @@ Random#next(floatValue:Boolean = false):UINT32|Number は、乱数を生成し�
 
 floatValue に true を指定すると小数値(0.00000 〜 1.00000)を返します。
 false を指定すると UINT32 の整数値(0x00000000 〜 0xffffffff)を返します
-
