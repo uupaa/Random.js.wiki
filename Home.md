@@ -1,17 +1,7 @@
-Random.js は 再現性を備えた Random 値を生成する機能を提供します。
+Random.js は 再現性を備えたランダムな値を生成する機能を提供します。
 
 Random.js の内部ロジックは [Xorshift](http://www.jstatsoft.org/v08/i14/paper) を JavaScript で実装したものです。
 
-## Math.random は再現性を持たない
-
-JavaScript の乱数生成器( Math.random )は幾つかの課題を抱えています。
-
-1. ランダムシードを与えられないため、再現性がありません(つまりテストできません)
-2. 乱数生成器(Random Generator)が一つしかなく、複数の乱数生成器を同時に扱う事ができません
-
-乱数を使ったゲームなどをテストするには、これらを解決した乱数生成器が必要になります。  
-
-## 使い方
 
 ```js
 // 乱数生成器を作成し、UINT32 の乱数を1つ生成する
@@ -45,7 +35,16 @@ var result2 = rand2.next(); // 101個目の値を取得する
 console.log( rand1.next() === rand2.next() ); // -> true
 ```
 
-## 互換性
+## Math.random の抱える課題
+
+JavaScript の標準的な乱数生成器( Math.random )は幾つかの課題を抱えています。
+
+1. Random seed を与えられないため、再現性が無く、テストができません
+2. 乱数生成器(Random Generator)が一つしかなく、複数の乱数生成器を同時に扱うシーンでは役不足です
+
+乱数を使ったゲームなどをテストするには、これらを解決した乱数生成器が必要になります。  
+
+## Cで実装された Xorshift と互換性があります
 
 [Random#next()](./Random#randomprototypenext) と C言語版の Xorshift は同じ値を生成します。
 
