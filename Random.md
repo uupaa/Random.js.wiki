@@ -25,6 +25,7 @@ rand.next(); // -> 2500872618
 rand.next(); // -> 3633119408
 rand.next(); // ->  516391518
 
+// set seed
 var rand = new Random([ 234567893, 624360695, 212886290, 886751231 ]);
 rand.next(); // -> 3761443873
 rand.next(); // -> 1919982996
@@ -32,6 +33,7 @@ rand.next(); // -> 4250388539
 rand.next(); // ->  479442217
 rand.next(); // -> 1685665926
 
+// set index
 var rand = new Random([], 1000);
 rand.next(); // -> 2042394876
 rand.next(); // ->   79143924
