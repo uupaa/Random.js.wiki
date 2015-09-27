@@ -10,11 +10,12 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 
 ## new Random
-new Random(seeds:UINT32Array = [123456789, 362436069, 521288629, 88675123], startIndex:UINT32 = 0) は、
-seeds の値で新しい乱数生成器を作成します。
+new Random(**seeds**:UINT32Array = [123456789, 362436069, 521288629, 88675123], **startIndex**:UINT32 = 0) は、
+**seeds** の値を使った新しい乱数生成器を作成します。
+**seeds** を指定しない場合は、空の配列`[]`を指定してください。
 
-startIndex は読み飛ばす乱数の数を指定します。
-100 を指定すると、乱数を100個生成した後の状態になり、Random#next() を実行すると 101個目の値が取れてきます。
+**startIndex** は読み飛ばす乱数の数を指定します。
+100 を指定すると、乱数を100個生成した後の状態になり、Random#next() を実行すると 101個目の値が取得できます。
 
 ```js
 var rand = new Random();
