@@ -5,8 +5,8 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## API
 
-- [new Random](#new-random)(...)
-- [Random#next](#randomprototypenext)(...)
+- [new Random](#new-random) - 新しい乱数生成器を作成します
+- [Random#next](#randomprototypenext) - 次のランダム値を取り出します
 
 
 ## new Random
